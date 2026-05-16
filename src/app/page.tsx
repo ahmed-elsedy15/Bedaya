@@ -26,10 +26,10 @@ export default function Dashboard() {
   const loadStats = () => {
     const products = db.getProducts()
     const sales = db.getSales()
-    
+
     const today = getLocalDateString();
     const currentMonthPrefix = today.substring(0, 7)
-    
+
     const salesToday = sales.filter(s => s.date === today)
     const revenueToday = salesToday.reduce((sum, s) => sum + (Number(s.totalPrice) || 0), 0)
     const profitToday = salesToday.reduce((sum, s) => sum + getSafeSaleProfit(s, products), 0)
@@ -37,12 +37,12 @@ export default function Dashboard() {
     const salesMonth = sales.filter(s => s.date && s.date.startsWith(currentMonthPrefix))
     const profitMonth = salesMonth.reduce((sum, s) => sum + getSafeSaleProfit(s, products), 0)
     const revenueMonth = salesMonth.reduce((sum, s) => sum + (Number(s.totalPrice) || 0), 0)
-    
+
     const productSoldCounts: Record<string, number> = {}
     sales.forEach(s => {
       productSoldCounts[s.productName] = (productSoldCounts[s.productName] || 0) + s.quantitySold
     })
-    
+
     let bestSeller = "None"
     let maxSold = 0
     Object.entries(productSoldCounts).forEach(([name, count]) => {
@@ -97,7 +97,7 @@ export default function Dashboard() {
       try {
         const data = JSON.parse(event.target?.result as string)
         if (!data.products && !data.sales && !data.customers) throw new Error("Invalid format")
-        
+
         db.importAll(data)
         toast({ title: t.success, description: t.importSuccess })
         loadStats()
@@ -110,13 +110,18 @@ export default function Dashboard() {
   }
 
   return (
-    <div className="p-8 space-y-8">
+    <div className="p-8 space-y-8 min-h-screen bg-center bg-no-repeat"
+      style={{
+        backgroundImage: "url('/KING2.PNG')",
+        backgroundSize: "400px", // أو "50%" أو "600px 400px"
+        backgroundPosition: "bottom center",
+      }}>
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div className="flex flex-col gap-1">
           <h1 className="text-3xl font-headline font-bold text-primary">{t.dashboard}</h1>
           <p className="text-muted-foreground">{t.welcome}</p>
         </div>
-        
+
         <Card className="border-none shadow-sm bg-blue-50/50 dark:bg-blue-900/10 max-w-md">
           <CardContent className="p-4 flex items-center gap-4">
             <HardDrive className="w-8 h-8 text-blue-600" />
@@ -131,12 +136,12 @@ export default function Dashboard() {
               <Button size="icon" variant="outline" className="h-8 w-8" onClick={() => fileInputRef.current?.click()} title={t.importData}>
                 <Upload className="h-4 w-4" />
               </Button>
-              <input 
-                type="file" 
-                ref={fileInputRef} 
-                className="hidden" 
-                accept=".json" 
-                onChange={handleImport} 
+              <input
+                type="file"
+                ref={fileInputRef}
+                className="hidden"
+                accept=".json"
+                onChange={handleImport}
               />
             </div>
           </CardContent>
@@ -201,12 +206,12 @@ export default function Dashboard() {
 
         <Card className="border-none shadow-md bg-blue-50/50 dark:bg-blue-900/10">
           <CardHeader className="flex flex-row items-center justify-between pb-2 space-y-0">
-            <CardTitle className="text-sm font-medium text-blue-700 dark:text-blue-400">{t.monthProfit}</CardTitle>
-            <Calendar className="w-4 h-4 text-blue-600 dark:text-blue-400" />
+            <CardTitle className="text-sm font-medium text-green-700 dark:text-green-400">{t.monthProfit}</CardTitle>
+            <Calendar className="w-4 h-4 text-green-600 dark:text-green-400" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold text-blue-700 dark:text-blue-400">${stats.profitMonth.toFixed(2)}</div>
-            <p className="text-xs text-blue-600/80 dark:text-green-400/80">{t.totalMonthProfit}</p>
+            <div className="text-2xl font-bold text-green-700 dark:text-green-400">${stats.profitMonth.toFixed(2)}</div>
+            <p className="text-xs text-green-600/80 dark:text-green-400/80">{t.totalMonthProfit}</p>
           </CardContent>
         </Card>
       </div>

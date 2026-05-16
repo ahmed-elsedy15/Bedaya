@@ -65,14 +65,20 @@ export function AppSidebar() {
     <Sidebar collapsible="icon" side={dir === "rtl" ? "right" : "left"}>
       <SidebarHeader className="h-20 flex items-center px-6 border-b">
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-xl bg-primary flex items-center justify-center text-primary-foreground font-bold shadow-lg">
-            B
+          <div className="w-16 h-16 rounded-xl  flex items-center justify-center text-primary-foreground font-bold shadow-lg">
+            <img
+              src="/KING2.PNG"
+              alt="Bedaya"
+              width={30}
+              height={30}
+              className="w-full h-full object-cover"
+            />
           </div>
           <div className="flex flex-col group-data-[collapsible=icon]:hidden">
             <span className="font-headline font-bold text-lg tracking-tight">
               Bedaya
             </span>
-            <span className="text-[10px] text-muted-foreground font-medium uppercase tracking-widest">Enterprise</span>
+            <span className="text-[10px] text-muted-foreground font-medium uppercase tracking-widest">Electronics</span>
           </div>
         </div>
       </SidebarHeader>
